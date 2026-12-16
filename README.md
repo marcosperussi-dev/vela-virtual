@@ -1,5 +1,8 @@
 # Vela Virtual – Grupo Perussi
 
+
+![Tela do plugin](screenshots/vela-virtual.png)
+
 Plugin WordPress de **velas virtuais** para paróquias e comunidades: a pessoa acende uma vela com intenção de oração, ela fica acesa por **7 dias** com GIF animado que diminui a cada dia, e pode ser compartilhada.
 
 - Mural público com busca, cidade/UF, contador e paginação
