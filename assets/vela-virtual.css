@@ -1,0 +1,366 @@
+/* Vela Virtual — visual no padrão da página Santo do Dia (Arquidiocese) */
+.vv-wrap {
+    --vv-navy: #1B2F5A;
+    --vv-royal: #0B5ED7;
+    --vv-link: #0D6EFD;
+    --vv-gold: #B8860B;
+    --vv-gold-dark: #9A6B06;
+    --vv-card: #FDFBF3;
+    --vv-border: #E8E0C8;
+    --vv-title: #333333;
+    --vv-body: #555555;
+    --vv-band: #EAF0F7;
+    font-family: Arial, Roboto, Helvetica, sans-serif;
+    color: var(--vv-body);
+    max-width: 900px;
+    margin: 0 auto;
+}
+.vv-wrap * { box-sizing: border-box; }
+
+.vv-card {
+    background: var(--vv-card);
+    border: 1px solid var(--vv-border);
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(27, 47, 90, .08);
+    padding: 24px 22px;
+    max-width: 760px;
+    margin: 0 auto 18px;
+}
+.vv-hero { text-align: center; }
+.vv-vela-img {
+    display: block;
+    margin: 0 auto;
+    height: 150px;
+    width: auto;
+    filter: drop-shadow(0 0 14px rgba(255, 170, 50, .45));
+}
+.vv-vela-hero { height: 170px; }
+.vv-vela-popup { height: 190px; }
+.vv-hero-titulo { margin: 10px 0 6px; font-size: 26px; color: var(--vv-navy); }
+.vv-hero-texto { margin: 0 auto 12px; max-width: 540px; font-size: 16px; line-height: 1.6; }
+.vv-contador { font-size: 21px; font-weight: bold; color: var(--vv-royal); }
+.vv-contador small { display: block; font-size: 12.5px; font-weight: normal; color: var(--vv-body); }
+
+.vv-btn {
+    display: inline-block;
+    border: none;
+    cursor: pointer;
+    border-radius: 999px;
+    font-weight: bold;
+    font-family: inherit;
+    text-decoration: none;
+}
+.vv-btn-navy { background: var(--vv-navy); color: #fff; padding: 13px 32px; font-size: 16px; margin-top: 14px; }
+.vv-btn-navy:hover { background: #243C6E; color: #fff; }
+.vv-btn-fechar { margin-top: 0; padding: 11px 30px; font-size: 15px; }
+.vv-btn-enviar { width: 100%; background: var(--vv-navy); color: #fff; padding: 14px; font-size: 16px; margin-top: 10px; }
+.vv-btn-enviar:hover { background: #243C6E; }
+.vv-btn-enviar[disabled] { opacity: .6; cursor: wait; }
+
+.vv-busca { max-width: 760px; margin: 0 auto 6px; }
+.vv-busca label { font-size: 13.5px; font-weight: bold; color: var(--vv-title); display: block; margin-bottom: 6px; }
+.vv-busca-flex { display: flex; gap: 8px; }
+.vv-input {
+    flex: 1;
+    width: 100%;
+    background: #fff;
+    border: 1px solid #D8D8D8;
+    border-radius: 8px;
+    padding: 11px 12px;
+    font-size: 16px; /* 16px evita o zoom automatico do Safari no iPhone ao tocar no campo */
+    color: var(--vv-title);
+    font-family: inherit;
+    min-width: 0;
+}
+.vv-btn-buscar { background: var(--vv-navy); color: #fff; padding: 11px 24px; font-size: 15px; border-radius: 8px; }
+.vv-btn-buscar:hover { background: #243C6E; }
+.vv-status { max-width: 860px; margin: 10px auto 14px; font-size: 13.5px; }
+
+.vv-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 16px;
+    max-width: 860px;
+    margin: 0 auto;
+}
+.vv-vela {
+    background: var(--vv-card);
+    border: 1px solid var(--vv-border);
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(27, 47, 90, .07);
+    padding: 14px 14px 12px;
+    display: flex;
+    flex-direction: column;
+}
+.vv-vela-topo { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px; }
+.vv-estrela { color: var(--vv-gold); font-size: 15px; }
+.vv-selo {
+    background: #F6EBC8;
+    color: #8A6D1F;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+.vv-para { font-size: 12.5px; text-align: center; margin-top: 4px; }
+.vv-nome { font-weight: bold; color: var(--vv-navy); font-size: 17px; text-align: center; line-height: 1.3; }
+.vv-de { font-size: 13px; text-align: center; margin-top: 1px; }
+.vv-faixa-dias {
+    background: var(--vv-band);
+    border-radius: 8px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--vv-navy);
+    padding: 7px 8px;
+    margin: 10px 0 8px;
+}
+.vv-faixa-popup { max-width: 310px; margin: 14px auto 4px; }
+.vv-intencao {
+    font-size: 13.5px;
+    line-height: 1.55;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    flex: 1;
+}
+.vv-vela-rodape { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; gap: 6px; }
+.vv-rezar {
+    background: transparent;
+    border: 1px solid var(--vv-gold);
+    color: var(--vv-gold-dark);
+    border-radius: 999px;
+    padding: 6px 13px;
+    font-size: 13.5px;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: inherit;
+}
+.vv-rezar:hover { background: #FBF3DC; }
+.vv-rezar.vv-rezei { background: #F6EBC8; cursor: default; }
+.vv-ler {
+    background: none;
+    border: none;
+    color: #B45A12;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    font-family: inherit;
+    padding: 6px 2px;
+}
+.vv-vazio { text-align: center; font-size: 15px; padding: 30px 0; grid-column: 1 / -1; }
+
+.vv-paginas { text-align: center; margin: 20px 0 4px; font-size: 14.5px; }
+.vv-paginas b {
+    display: inline-block; background: var(--vv-navy); color: #fff;
+    border-radius: 6px; padding: 5px 11px; margin: 0 2px;
+}
+.vv-paginas button {
+    background: none; border: none; cursor: pointer; font-family: inherit;
+    font-size: 14.5px; color: var(--vv-body); padding: 5px 8px; margin: 0 2px;
+}
+.vv-paginas button:hover { color: var(--vv-navy); font-weight: bold; }
+.vv-paginas span { padding: 5px 4px; }
+
+.vv-faixa { margin-top: 22px; }
+.vv-faixa-titulo { text-align: center; margin: 0 0 4px; font-size: 20px; color: var(--vv-navy); }
+.vv-faixa-texto { text-align: center; margin: 0; font-size: 14px; }
+.vv-faixa-velas { display: flex; justify-content: space-between; align-items: flex-end; gap: 4px; margin-top: 12px; }
+.vv-faixa-dia { text-align: center; flex: 1; }
+.vv-faixa-dia .vv-vela-img { height: 104px; }
+.vv-faixa-dia small { display: block; font-size: 11.5px; font-weight: bold; margin-top: 4px; }
+
+.vv-credito {
+    text-align: center; font-size: 13.5px;
+    border-top: 1px solid var(--vv-border);
+    padding-top: 12px; margin-top: 8px;
+}
+.vv-credito a { color: var(--vv-link); text-decoration: none; font-weight: bold; }
+
+/* Popups */
+.vv-overlay {
+    position: fixed;
+    inset: 0;
+    height: 100vh;
+    height: 100dvh; /* altura real no iPhone, sem a barra do Safari cobrir o fim do formulario */
+    background: rgba(16, 22, 38, .62);
+    /* Sem backdrop-filter: o blur causava texto duplicado/fantasma ao rolar no iOS */
+    display: block;
+    padding: 24px 12px calc(32px + env(safe-area-inset-bottom, 0px));
+    z-index: 999999; /* acima do botao de chat do site */
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    box-sizing: border-box;
+}
+.vv-overlay[hidden] { display: none; }
+.vv-modal {
+    background: var(--vv-card);
+    border: 1px solid var(--vv-border);
+    border-radius: 14px;
+    max-width: min(540px, calc(100vw - 24px));
+    width: 100%;
+    margin: 0 auto;
+    /* Respiro no fim: o botao de enviar nao fica atras do chat nem do teclado */
+    padding: 24px 24px calc(40px + env(safe-area-inset-bottom, 0px));
+    position: relative;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, .35);
+    box-sizing: border-box;
+}
+.vv-x {
+    position: absolute; top: 12px; right: 12px;
+    width: 44px; height: 44px; border-radius: 50%;
+    border: 1px solid var(--vv-border);
+    background: transparent; color: var(--vv-title);
+    font-size: 22px; cursor: pointer; line-height: 1;
+}
+.vv-popup-titulo { margin: 10px 0 6px; text-align: center; font-size: 22px; color: var(--vv-navy); }
+.vv-centro { text-align: center; }
+.vv-popup-de { font-size: 14.5px; }
+.vv-popup-intro { font-size: 14.5px; margin: 0 0 16px; }
+.vv-intencao-completa {
+    font-size: 17px; line-height: 1.65; color: var(--vv-navy);
+    text-align: center; margin: 14px 6px 4px;
+}
+.vv-compartilhar { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 18px 0 4px; }
+.vv-share {
+    border-radius: 999px;
+    border: 1px solid var(--vv-border);
+    background: #fff;
+    color: var(--vv-title);
+    font-weight: bold;
+    font-size: 13.5px;
+    padding: 10px 17px;
+    cursor: pointer;
+    font-family: inherit;
+    text-decoration: none;
+    display: inline-block;
+}
+.vv-share-wa { background: #1FA855; border-color: #1FA855; color: #fff; }
+.vv-share-wa:hover { background: #188A45; color: #fff; }
+.vv-share-fb { background: #1877F2; border-color: #1877F2; color: #fff; }
+.vv-share-fb:hover { background: #1464CC; color: #fff; }
+.vv-popup-rodape { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; gap: 8px; }
+
+/* Formulário */
+.vv-campo { margin-bottom: 14px; text-align: left; }
+.vv-campo label { display: block; font-size: 14px; font-weight: bold; color: var(--vv-title); margin-bottom: 6px; }
+.vv-campo textarea {
+    width: 100%;
+    background: #fff;
+    border: 1px solid #D8D8D8;
+    border-radius: 8px;
+    padding: 11px 12px;
+    font-size: 16px; /* 16px evita o zoom automatico do Safari no iPhone */
+    color: var(--vv-title);
+    font-family: inherit;
+    min-height: 86px;
+    resize: vertical;
+}
+.vv-contador-chars { text-align: right; font-size: 12px; margin-top: 3px; }
+.vv-ajuda { display: block; font-size: 12.5px; margin-top: 5px; line-height: 1.45; }
+.vv-check {
+    display: flex; gap: 9px; align-items: flex-start;
+    font-size: 14px; line-height: 1.5;
+    margin: 10px 0; text-align: left; cursor: pointer;
+}
+.vv-check input { margin-top: 2px; width: 22px; height: 22px; accent-color: var(--vv-navy); flex-shrink: 0; }
+.vv-check a { color: var(--vv-link); font-weight: bold; }
+.vv-check small { color: #888; }
+.vv-honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.vv-erro {
+    background: #FDECEA; border: 1px solid #F3B8B2; color: #8A1F16;
+    border-radius: 8px; padding: 11px 14px; font-size: 14px;
+    margin-bottom: 14px; text-align: center;
+}
+.vv-nota { text-align: center; font-size: 13px; margin-top: 11px; line-height: 1.55; }
+
+.vv-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 22px;
+    transform: translateX(-50%);
+    background: var(--vv-navy);
+    color: #fff;
+    font-size: 14.5px;
+    font-weight: bold;
+    padding: 12px 22px;
+    border-radius: 999px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .3);
+    z-index: 1000000;
+    max-width: 92vw;
+    text-align: center;
+}
+.vv-toast[hidden] { display: none; }
+
+@media (max-width: 560px) {
+    .vv-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+    .vv-vela-img { height: 128px; }
+    .vv-faixa-dia .vv-vela-img { height: 76px; }
+    .vv-faixa-dia small { font-size: 10px; }
+    .vv-modal { padding: 18px 16px calc(44px + env(safe-area-inset-bottom, 0px)); }
+    .vv-vela-popup { height: 120px; }
+    .vv-popup-titulo { font-size: 20px; }
+    .vv-campo { margin-bottom: 12px; }
+}
+
+.vv-cidade { font-size: 12.5px; text-align: center; color: #8A7A4A; margin-top: 1px; }
+.vv-campo-duplo { display: flex; gap: 12px; }
+.vv-campo-cidade { flex: 1.6; }
+.vv-campo-estado { flex: 1; }
+.vv-campo select.vv-input { appearance: auto; background: #fff; }
+.vv-check-erro {
+    background: #FDECEA;
+    border: 1px solid #E5736B;
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-left: -12px;
+    margin-right: -12px;
+}
+@media (max-width: 560px) {
+    .vv-campo-duplo { flex-direction: column; gap: 0; }
+}
+.vv-input[disabled] { background: #F1EDE0; color: #999; cursor: not-allowed; }
+.vv-campo select.vv-input { font-size: 16px; }
+
+/* Lista de cidades tocavel (substitui o datalist, que nao funciona direito no Safari do iPhone) */
+.vv-campo-cidade { position: relative; }
+.vv-cidades-lista {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    margin-top: 4px;
+    background: #fff;
+    border: 1px solid var(--vv-border);
+    border-radius: 8px;
+    box-shadow: 0 12px 30px rgba(27, 47, 90, .18);
+    max-height: 248px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    z-index: 30;
+}
+.vv-cidades-lista[hidden] { display: none; }
+.vv-cidade-opcao {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    border-bottom: 1px solid #F1EAD2;
+    padding: 13px 12px;
+    font-size: 16px;
+    font-family: inherit;
+    color: var(--vv-navy);
+    cursor: pointer;
+    box-sizing: border-box;
+}
+.vv-cidade-opcao:last-child { border-bottom: none; }
+.vv-cidade-opcao:hover,
+.vv-cidade-opcao:active,
+.vv-cidade-opcao.vv-cidade-ativa { background: var(--vv-band); }
+.vv-cidades-vazio { padding: 13px 12px; font-size: 15px; color: var(--vv-body); }
